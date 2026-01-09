@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UPI Fraud Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>UPI Fraud Detection System</h1>
+    <p class="subtitle">
+        Machine Learning based real-time fraud detection
+    </p>
+
+    <form action="/predict" method="post">
+        {% for i in range(30) %}
+            <div>
+                <label>Feature {{ i+1 }}</label>
+                <input type="text" name="f{{ i }}" placeholder="Enter numeric value" required>
+            </div>
+        {% endfor %}
+
+        <button type="submit">🔍 Predict Transaction</button>
+    </form>
+</div>
+
+</body>
+</html>

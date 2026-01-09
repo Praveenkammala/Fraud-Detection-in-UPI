@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .chart-box {
+            width: 300px;
+            margin: 30px auto;
+        }
+
+        button {
+            padding: 10px 18px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4a6cf7;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #364fc7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Prediction Result</h2>
+
+    {% if prediction == 1 %}
+        <h3 style="color:red;">🚨 Fraudulent Transaction</h3>
+    {% else %}
+        <h3 style="color:green;">✅ Legitimate Transaction</h3>
+    {% endif %}
+
+    <p><b>Fraud Probability:</b> {{ fraud_prob }}%</p>
+
+    <!-- Fraud Probability Graph -->
+    <div class="chart-box">
+        <canvas id="fraudChart"></canvas>
+    </div>
+
+    <!-- Buttons -->
+    <a href="/">
+        <button>Check Another</button>
+    </a>
+
+    <a href="/dashboard">
+        <button>View Dashboard</button>
+    </a>
+
+</div>
+
+<!-- Chart Script -->
+<script>
+    var fraud = {{ fraud_prob }};
+    var safe = 100 - fraud;
+
+    new Chart(document.getElementById("fraudChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Fraud Risk", "Safe"],
+            datasets: [{
+                data: [fraud, safe],
+                backgroundColor: ["#e74c3c", "#2ecc71"]
+            }]
+        },
+        options: {
+            cutout: "70%",
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

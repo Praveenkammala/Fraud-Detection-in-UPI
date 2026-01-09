@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Model Training Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            margin-top: 30px;
+        }
+
+        .card {
+            background: #1e293b;
+            margin: 30px auto;
+            padding: 20px;
+            width: 70%;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+        }
+
+        img {
+            width: 600px;
+            margin-top: 15px;
+            border-radius: 6px;
+        }
+
+        a {
+            display: inline-block;
+            margin: 30px;
+            text-decoration: none;
+            color: white;
+            background: #2563eb;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        a:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📈 Model Training & Evaluation Dashboard</h2>
+
+<div class="card">
+    <h3>Accuracy vs Epochs</h3>
+    <img src="{{ url_for('static', filename='accuracy_vs_epoch.png') }}" alt="Accuracy vs Epochs">
+</div>
+
+<div class="card">
+    <h3>Model Performance Metrics</h3>
+    <img src="{{ url_for('static', filename='metrics.png') }}" alt="Model Metrics">
+</div>
+
+<div class="card">
+    <h3>Confusion Matrix</h3>
+    <img src="{{ url_for('static', filename='confusion_matrix.png') }}" alt="Confusion Matrix">
+</div>
+
+<div class="card">
+    <h3>ROC–AUC Curve</h3>
+    <img src="{{ url_for('static', filename='roc_curve.png') }}" alt="ROC Curve">
+</div>
+
+<a href="/">⬅ Back to Home</a>
+
+</body>
+</html>

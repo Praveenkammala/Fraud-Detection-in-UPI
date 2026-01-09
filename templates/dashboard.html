@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fraud Detection Analytics Dashboard</title>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 30px;
+        }
+
+        .card {
+            background: #1e293b;
+            width: 80%;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        canvas {
+            margin-top: 20px;
+        }
+
+        a {
+            display: inline-block;
+            margin: 20px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📊 Fraud Detection Analytics Dashboard</h2>
+
+<div class="card">
+    <h3>Fraud vs Legitimate Transactions</h3>
+    <canvas id="barChart"></canvas>
+</div>
+
+<div class="card">
+    <h3>Transaction Amount Distribution</h3>
+    <canvas id="amountChart"></canvas>
+</div>
+
+<div class="card">
+    <h3>Fraud Trend Over Time</h3>
+    <canvas id="trendChart"></canvas>
+</div>
+
+<a href="/">⬅ Back to Home</a>
+<a href="/training">📈 Training Dashboard</a>
+
+<script>
+    // ---------- BAR CHART ----------
+    new Chart(document.getElementById("barChart"), {
+        type: "bar",
+        data: {
+            labels: ["Legitimate", "Fraud"],
+            datasets: [{
+                label: "Transactions",
+                data: [120, 30],
+                backgroundColor: ["#22c55e", "#ef4444"]
+            }]
+        }
+    });
+
+    // ---------- AMOUNT CHART ----------
+    new Chart(document.getElementById("amountChart"), {
+        type: "line",
+        data: {
+            labels: [1,2,3,4,5,6,7,8,9,10],
+            datasets: [{
+                label: "Amount",
+                data: [500,1200,900,1500,800,2000,1700,1100,950,1800],
+                borderColor: "#3b82f6",
+                fill: false
+            }]
+        }
+    });
+
+    // ---------- FRAUD TREND ----------
+    new Chart(document.getElementById("trendChart"), {
+        type: "line",
+        data: {
+            labels: [1,2,3,4,5,6,7],
+            datasets: [{
+                label: "Fraud Occurrence",
+                data: [1,0,1,1,0,1,1],
+                borderColor: "#ef4444",
+                fill: false
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>
